@@ -32,6 +32,9 @@ class TestExpenseTrackerBasic(unittest.TestCase):
         self.assertEqual(expenses[0].id, e1.id)
         self.assertEqual(expenses[1].amount, 30.0)
 
+    def test_empty_average(self) -> None:
+        self.assertEqual(calculate_average([]), 0.0)
+
     def test_summary_calculations(self) -> None:
         self.store.add_expense(10.0, "food", "Snack", "2026-03-01", tags=["food"])
         self.store.add_expense(20.0, "food", "Dinner", "2026-03-02", tags=["food"])

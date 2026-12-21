@@ -13,7 +13,9 @@ def total_spending(expenses: list[Expense]) -> float:
 
 
 def calculate_average(expenses: list[Expense]) -> float:
-    """Return the average expense amount."""
+    """Return the average expense amount, or zero for an empty list."""
+    if not expenses:
+        return 0.0
     return round(sum(e.amount for e in expenses) / len(expenses), 2)
 
 
